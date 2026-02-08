@@ -13,8 +13,7 @@ public class Operation : IOperationHandler
     /// <returns></returns>
     public string MessangeLength(string messange)
     {
-        
-
+        Console.WriteLine("Получаем длинну текста");
         return messange.Length.ToString();
     }
 
@@ -29,6 +28,7 @@ public class Operation : IOperationHandler
         bool isValid = Regex.IsMatch(messange, @"^[0-9\s]+$");
         if (isValid)
         {
+            Console.WriteLine($"Суммируем значения {messange}");
             int sum = messange.Split(' ') // Разделение по пробелу
                    .Select(int.Parse) // Преобразование строк в числа
                    .Sum(); // Сложение элементов
@@ -36,6 +36,7 @@ public class Operation : IOperationHandler
         }
         else
         {
+            Console.WriteLine($"Некорректные данные {messange}");
             return "Строка содержит некорректные символы. Доступны только цифры и пробел";
         }
     }
